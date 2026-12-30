@@ -5,11 +5,11 @@
 <br/><br/>
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-f59e0b?style=for-the-badge&logo=vercel&logoColor=10213f)](https://solarvision-hub.vercel.app/)
-[![Python](https://img.shields.io/badge/Python-3.11+-10213f?style=for-the-badge&logo=python&logoColor=fbbf24)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![SQLite](https://img.shields.io/badge/SQLite-Local_SQL-0f172a?style=for-the-badge&logo=sqlite&logoColor=38bdf8)](https://www.sqlite.org/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Vercel_Prod-1e3a8a?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Leaflet](https://img.shields.io/badge/Leaflet-Satellite_Map-15803d?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![Python](https://img.shields.io/badge/Python-10213f?style=for-the-badge&logo=python&logoColor=fbbf24)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-0f172a?style=for-the-badge&logo=sqlite&logoColor=38bdf8)](https://www.sqlite.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-1e3a8a?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Leaflet](https://img.shields.io/badge/Leaflet-15803d?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
 
 <br/>
 

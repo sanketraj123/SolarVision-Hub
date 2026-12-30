@@ -4,18 +4,18 @@
 
 <br/><br/>
 
-<a href="https://solarvision-hub.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-Open_SolarVision-f59e0b?style=for-the-badge&logo=vercel&logoColor=10213f" alt="Open Live Demo"/></a>
-<img src="https://img.shields.io/badge/Python-3.11+-10213f?style=for-the-badge&logo=python&logoColor=fbbf24" alt="Python"/>
-<img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
-<img src="https://img.shields.io/badge/SQLite-Local_SQL-0f172a?style=for-the-badge&logo=sqlite&logoColor=38bdf8" alt="SQLite"/>
-<img src="https://img.shields.io/badge/PostgreSQL-Vercel_Prod-1e3a8a?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
-<img src="https://img.shields.io/badge/Leaflet-Satellite_Map-15803d?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet"/>
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_SolarVision-f59e0b?style=for-the-badge&logo=vercel&logoColor=10213f)](https://solarvision-hub.vercel.app/)
+![Python](https://img.shields.io/badge/Python-3.11+-10213f?style=for-the-badge&logo=python&logoColor=fbbf24)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Local_SQL-0f172a?style=for-the-badge&logo=sqlite&logoColor=38bdf8)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Vercel_Prod-1e3a8a?style=for-the-badge&logo=postgresql&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-Satellite_Map-15803d?style=for-the-badge&logo=leaflet&logoColor=white)
 
 <br/>
 
 **Search real locations · Inspect OpenStreetMap building footprints · Measure rooftops · Run NASA POWER solar feasibility · Export executive PDFs**
 
-**[Live Demo ↗](https://solarvision-hub.vercel.app/)** · [Features](#core-capabilities) · [Architecture](#system-architecture) · [Solar Model](#solar-engineering-model) · [Database](#sql-database-schema) · [API](#api-endpoints) · [Deployment](#live-deployment)
+[Features](#core-capabilities) · [Architecture](#system-architecture) · [Solar Model](#solar-engineering-model) · [Database](#sql-database-schema) · [API](#api-endpoints) · [Deployment](#live-deployment)
 
 </div>
 

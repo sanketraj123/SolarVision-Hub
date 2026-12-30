@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="./docs/assets/hero-banner.svg" alt="SolarVision — Geospatial Rooftop Solar Intelligence" width="100%"/>
+<a href="#core-capabilities"><img src="./docs/assets/hero-banner.svg" alt="SolarVision — Geospatial Rooftop Solar Intelligence" width="100%"/></a>
 
 <br/><br/>
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-f59e0b?style=for-the-badge&logo=vercel&logoColor=10213f)](https://solarvision-hub.vercel.app/)
-![Python](https://img.shields.io/badge/Python-3.11+-10213f?style=for-the-badge&logo=python&logoColor=fbbf24)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-Local_SQL-0f172a?style=for-the-badge&logo=sqlite&logoColor=38bdf8)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Vercel_Prod-1e3a8a?style=for-the-badge&logo=postgresql&logoColor=white)
-![Leaflet](https://img.shields.io/badge/Leaflet-Satellite_Map-15803d?style=for-the-badge&logo=leaflet&logoColor=white)
+[![Python](https://img.shields.io/badge/Python-3.11+-10213f?style=for-the-badge&logo=python&logoColor=fbbf24)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-Local_SQL-0f172a?style=for-the-badge&logo=sqlite&logoColor=38bdf8)](https://www.sqlite.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Vercel_Prod-1e3a8a?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Leaflet](https://img.shields.io/badge/Leaflet-Satellite_Map-15803d?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
 
 <br/>
 
@@ -68,7 +68,7 @@
 
 <div align="center">
   <br/>
-  <img src="./docs/assets/metrics-showcase.svg" alt="SolarVision Live Feasibility Snapshot & 5-Year Savings Chart" width="100%"/>
+  <a href="#solar-engineering-model"><img src="./docs/assets/metrics-showcase.svg" alt="SolarVision Live Feasibility Snapshot & 5-Year Savings Chart" width="100%"/></a>
 </div>
 
 ---
@@ -76,7 +76,7 @@
 ## System Architecture
 
 <div align="center">
-  <img src="./docs/assets/architecture-flow.svg" alt="SolarVision System Architecture Pipeline" width="100%"/>
+  <a href="#sql-database-schema"><img src="./docs/assets/architecture-flow.svg" alt="SolarVision System Architecture Pipeline" width="100%"/></a>
 </div>
 
 <details open>
@@ -199,5 +199,5 @@ SolarVision-Hub/
 <br/>
 
 <div align="center">
-  <img src="./docs/assets/footer-wave.svg" alt="SolarVision Footer" width="100%"/>
+  <a href="#core-capabilities"><img src="./docs/assets/footer-wave.svg" alt="SolarVision Footer" width="100%"/></a>
 </div>

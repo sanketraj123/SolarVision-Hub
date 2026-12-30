@@ -4,25 +4,24 @@
 
 <br/><br/>
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-solarvision--hub.vercel.app-f59e0b?style=for-the-badge&logo=vercel&logoColor=10213f)](https://solarvision-hub.vercel.app/)
-![Python](https://img.shields.io/badge/Python-3.11+-10213f?style=for-the-badge&logo=python&logoColor=fbbf24)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-Local_SQL-0f172a?style=for-the-badge&logo=sqlite&logoColor=38bdf8)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Vercel_Prod-1e3a8a?style=for-the-badge&logo=postgresql&logoColor=white)
-![Leaflet](https://img.shields.io/badge/Leaflet-Satellite_Map-15803d?style=for-the-badge&logo=leaflet&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-Serverless-000000?style=for-the-badge&logo=vercel&logoColor=white)
+<a href="https://solarvision-hub.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-Open_SolarVision-f59e0b?style=for-the-badge&logo=vercel&logoColor=10213f" alt="Open Live Demo"/></a>
+<img src="https://img.shields.io/badge/Python-3.11+-10213f?style=for-the-badge&logo=python&logoColor=fbbf24" alt="Python"/>
+<img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"/>
+<img src="https://img.shields.io/badge/SQLite-Local_SQL-0f172a?style=for-the-badge&logo=sqlite&logoColor=38bdf8" alt="SQLite"/>
+<img src="https://img.shields.io/badge/PostgreSQL-Vercel_Prod-1e3a8a?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
+<img src="https://img.shields.io/badge/Leaflet-Satellite_Map-15803d?style=for-the-badge&logo=leaflet&logoColor=white" alt="Leaflet"/>
 
 <br/>
 
 **Search real locations · Inspect OpenStreetMap building footprints · Measure rooftops · Run NASA POWER solar feasibility · Export executive PDFs**
 
-[Live Demo](https://solarvision-hub.vercel.app/) · [Architecture](#-system-architecture) · [Features](#-core-capabilities) · [Solar Model](#-solar-engineering-model) · [Database](#-sql-database-schema) · [API](#-api-endpoints) · [Deployment](#-live-deployment)
+**[Live Demo ↗](https://solarvision-hub.vercel.app/)** · [Features](#core-capabilities) · [Architecture](#system-architecture) · [Solar Model](#solar-engineering-model) · [Database](#sql-database-schema) · [API](#api-endpoints) · [Deployment](#live-deployment)
 
 </div>
 
 ---
 
-## ✨ Core Capabilities
+## Core Capabilities
 
 <table>
   <tr>
@@ -74,17 +73,17 @@
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 <div align="center">
   <img src="./docs/assets/architecture-flow.svg" alt="SolarVision System Architecture Pipeline" width="100%"/>
 </div>
 
-<details>
-<summary><b>📁 View Complete Repository Layout</b></summary>
+<details open>
+<summary><b>📁 Repository Structure</b></summary>
 
 ```text
-SolarVision-AI/
+SolarVision-Hub/
 ├── api/
 │   └── index.py                  # Vercel Python ASGI entrypoint
 ├── backend/
@@ -135,7 +134,7 @@ SolarVision-AI/
 
 ---
 
-## 🔬 Solar Engineering Model
+## Solar Engineering Model
 
 > [!NOTE]
 > Live geospatial & solar inputs are cleanly separated from screening assumptions. When NASA POWER or Overpass is unreachable, SolarVision surfaces an explicit fallback status and keeps manual drawing active.
@@ -152,10 +151,7 @@ SolarVision-AI/
 
 ---
 
-## 🗄️ SQL Database Schema
-
-<details>
-<summary><b>📊 View Relational Tables (SQLite &amp; PostgreSQL)</b></summary>
+## SQL Database Schema
 
 | Table | Purpose | Key Columns |
 |---|---|---|
@@ -163,14 +159,9 @@ SolarVision-AI/
 | **`sessions`** | Authenticated Bearer tokens with expiration | `token` (PK), `user_id` (FK → `users.id`), `created_at`, `expires_at` |
 | **`projects`** | Saved rooftop analyses & report snapshots | `id`, `user_id` (FK → `users.id`), `name`, `location`, `latitude`, `longitude`, `roof_area_m2`, `usable_area_m2`, `system_size_kwp`, `panel_count`, `annual_energy_kwh`, `annual_savings_inr`, `installation_cost_inr`, `payback_years`, `co2_avoided_kg`, `solar_status`, `live_solar`, `created_at` |
 
-</details>
-
 ---
 
-## 🔌 API Endpoints
-
-<details>
-<summary><b>📡 View Backend Endpoints (FastAPI)</b></summary>
+## API Endpoints
 
 | Method | Endpoint | Auth | Purpose |
 |---|---|---|---|
@@ -186,11 +177,9 @@ SolarVision-AI/
 | `GET` / `POST` | `/api/projects` | `Bearer` | List saved projects + summary KPIs, or save a project |
 | `POST` | `/api/chat` | — | Context-aware SolarVision Assistant (`Jason`) |
 
-</details>
-
 ---
 
-## 🌐 Live Deployment
+## Live Deployment
 
 <div align="center">
 

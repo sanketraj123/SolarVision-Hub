@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Analyze Rooftop • SolarVision</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css">
+</head>
+<body>
+  <header class="appnav">
+    <a class="brand" href="/pages/dashboard.html">Solar<span>Vision</span></a>
+    <nav class="appnavlinks">
+      <a href="/pages/dashboard.html">Dashboard</a>
+      <a class="active" href="/pages/analyze.html">Analyze Rooftop</a>
+      <a href="/pages/projects.html">Projects</a>
+      <a href="/pages/reports.html">Reports</a>
+      <a href="/pages/profile.html">Profile</a>
+    </nav>
+    <button class="btn btn-light" onclick="logout()">Logout</button>
+  </header>
+
+  <main class="main">
+    <div class="page-title">
+      <div>
+        <h1>Analyze Rooftop</h1>
+        <p class="muted">Real location, real building footprints and transparent solar calculations.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="search-wrap">
+        <div class="searchbox" style="margin:0">
+          <input id="locInput" placeholder="Search location e.g. Pune, Maharashtra" autocomplete="off">
+          <div class="search-actions">
+            <button class="btn btn-light" type="button" id="gpsBtn" onclick="useMyLocation()" title="Use current GPS location">My Location</button>
+            <button class="btn btn-primary" id="searchBtn" onclick="searchLocation()">Search</button>
+          </div>
+        </div>
+        <div id="locationSuggestions" class="suggestions-dropdown"></div>
+      </div>
+
+      <div class="search-options">
+        <div class="quick-chips">
+          <span class="chip-label">Quick Locations:</span>
+          <button type="button" class="chip" onclick="selectPresetLocation('Pune, Maharashtra')">Pune</button>
+          <button type="button" class="chip" onclick="selectPresetLocation('Akurdi, Pune')">Akurdi</button>
+          <button type="button" class="chip" onclick="selectPresetLocation('Mumbai, Maharashtra')">Mumbai</button>
+          <button type="button" class="chip" onclick="selectPresetLocation('Bengaluru, Karnataka')">Bengaluru</button>
+          <button type="button" class="chip" onclick="selectPresetLocation('New Delhi, India')">New Delhi</button>
+          <button type="button" class="chip" onclick="selectPresetLocation('Hyderabad, Telangana')">Hyderabad</button>
+        </div>
+        <div class="search-params">
+          <label class="param-group">
+            Radius
+            <select id="radiusSelect" class="param-select" onchange="onRadiusChange()">
+              <option value="500">500 m</option>
+              <option value="1000" selected>1000 m</option>
+              <option value="1500">1500 m</option>
+            </select>
+          </label>
+          <label class="param-group">
+            Panel
+            <select id="panelWattageSelect" class="param-select">
+              <option value="450">450 W</option>
+              <option value="550" selected>550 W</option>
+              <option value="600">600 W</option>
+            </select>
+          </label>
+          <label class="param-group">
+            Tariff
+            <select id="tariffSelect" class="param-select">
+              <option value="6">₹6/kWh</option>
+              <option value="8" selected>₹8/kWh</option>
+              <option value="10">₹10/kWh</option>
+              <option value="12">₹12/kWh</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <p id="source" class="footer-note" style="margin-bottom:0">Loading map services…</p>
+    </div>
+
+    <div class="analyze-layout" style="margin-top:18px">
+      <div class="panel" style="padding:10px;position:relative">
+        <div id="map" class="map"></div>
+        <div class="map-tools">
+          <label><input type="checkbox" id="roofLayer" checked> Roof</label><br>
+          <label><input type="checkbox" id="solarAreaLayer" checked> Solar area</label><br>
+          <label><input type="checkbox" id="shadowsLayer"> Shadows</label><br>
+          <label><input type="checkbox" id="panelLayoutLayer" checked> Panel layout</label>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h3>Selected Rooftop</h3>
+          <p class="muted">Click a building footprint or draw a polygon/rectangle on the map.</p>
+          <div id="selected" class="notice">No rooftop selected.</div>
+        </div>
+
+        <div id="result" style="margin-top:18px"></div>
+
+        <div class="panel ai-chat-panel">
+          <div class="ai-chat-heading">
+            <div>
+              <h3>SolarVision Assistant</h3>
+              <p class="muted">Ask questions about rooftop solar, system sizing and your assessment.</p>
+            </div>
+            <span class="ai-status">Jason</span>
+          </div>
+          <div id="aiChatMessages" class="ai-chat-messages" aria-live="polite">
+            <div class="ai-message assistant">Hi! I'm your SolarVision assistant. Ask me about rooftop solar feasibility, energy estimates or the assumptions in your report.</div>
+          </div>
+          <form id="aiChatForm" class="ai-chat-form">
+            <input id="aiChatInput" type="text" maxlength="4000" placeholder="Ask a solar-related question…" autocomplete="off" required>
+            <button class="btn btn-primary" id="aiChatSend" type="submit">Send</button>
+          </form>
+          <p class="ai-disclaimer">AI guidance is informational and screening-level. Verify estimates with a qualified solar professional.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script>requireAuth();</script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+  <script src="/js/analyze.js"></script>
+  <script src="/js/nugen-chat.js"></script>
+</body>
+</html>

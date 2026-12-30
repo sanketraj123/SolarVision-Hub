@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reports • SolarVision</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="appnav">
+    <a class="brand" href="/pages/dashboard.html">Solar<span>Vision</span></a>
+    <nav class="appnavlinks">
+      <a href="/pages/dashboard.html">Dashboard</a>
+      <a href="/pages/analyze.html">Analyze Rooftop</a>
+      <a href="/pages/projects.html">Projects</a>
+      <a class="active" href="/pages/reports.html">Reports</a>
+      <a href="/pages/profile.html">Profile</a>
+    </nav>
+    <button class="btn btn-light" onclick="logout()">Logout</button>
+  </header>
+
+  <main class="main">
+    <div class="page-title">
+      <div>
+        <h1>Reports</h1>
+        <p class="muted">Professional solar feasibility reports generated from your saved rooftop analysis.</p>
+      </div>
+      <a class="btn btn-primary" href="/pages/analyze.html">+ New Analysis</a>
+    </div>
+    <div id="list"></div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script>
+    let savedProjects = [];
+
+    function sanitizePdfText(str) {
+      return String(str ?? '')
+        .replace(/₹/g, 'Rs. ')
+        .replace(/²/g, '2')
+        .replace(/₂/g, '2')
+        .replace(/[^\x20-\x7E]/g, ' ');
+    }
+
+    function downloadPDF(i) {
+      const x = savedProjects[i];
+      if (!x) {
+        alert('Report data not found. Please run and save an analysis first.');
+        return;
+      }
+      if (!window.jspdf) {
+        alert('PDF engine is loading. Please wait 2 seconds and try again.');
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const pageW = 210;
+      const margin = 15;
+      const contentW = pageW - margin * 2;
+
+      // 1. Branded Navy Header Banner + Amber Accent Bar
+      doc.setFillColor(16, 33, 63); // #10213f
+      doc.rect(0, 0, pageW, 33, 'F');
+      doc.setFillColor(245, 158, 11); // #f59e0b
+      doc.rect(0, 33, pageW, 2.2, 'F');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(21);
+      doc.setTextColor(255, 255, 255);
+      doc.text('Solar', margin, 15);
+      const brandWidth = doc.getTextWidth('Solar');
+      doc.setTextColor(245, 158, 11);
+      doc.text('Vision', margin + brandWidth, 15);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(203, 213, 225);
+      doc.text('Geospatial Rooftop Solar Feasibility Report', margin, 22.5);
+
+      // Header right metadata
+      doc.setFillColor(30, 49, 82);
+      doc.roundedRect(137, 8, 58, 8, 2, 2, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(245, 158, 11);
+      doc.text('FEASIBILITY REPORT', 166, 13.3, { align: 'center' });
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.2);
+      doc.setTextColor(203, 213, 225);
+      doc.text('Generated: ' + new Date(x.createdAt).toLocaleString('en-IN'), 195, 22, { align: 'right' });
+      doc.text('Report ID: SV-' + String(x.id || i + 1).padStart(4, '0'), 195, 27.5, { align: 'right' });
+
+      // 2. Site & Resource Summary Card
+      let y = 42;
+      const locLines = doc.splitTextToSize(sanitizePdfText(x.location), 118);
+      const siteCardH = Math.max(24, 15 + locLines.length * 4.5);
+
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(226, 232, 240);
+      doc.roundedRect(margin, y, contentW, siteCardH, 3, 3, 'FD');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(100, 116, 139);
+      doc.text('PROJECT LOCATION & ROOFTOP', margin + 5, y + 6);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(16, 33, 63);
+      doc.text(locLines, margin + 5, y + 12);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(71, 85, 105);
+      const coordText =
+        x.latitude && x.longitude
+          ? `  (${Number(x.latitude).toFixed(4)}, ${Number(x.longitude).toFixed(4)})`
+          : '';
+      doc.text('Rooftop: ' + sanitizePdfText(x.name) + coordText, margin + 5, y + siteCardH - 4.5);
+
+      // Status Pill
+      const isLive = Boolean(x.liveSolar);
+      doc.setFillColor(isLive ? 220 : 254, isLive ? 252 : 243, isLive ? 231 : 199);
+      doc.roundedRect(143, y + 6, 47, 8, 2, 2, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.5);
+      doc.setTextColor(isLive ? 22 : 146, isLive ? 101 : 64, isLive ? 52 : 14);
+      doc.text(isLive ? 'LIVE SOLAR DATA' : 'ESTIMATE FALLBACK', 166.5, y + 11.2, { align: 'center' });
+
+      // 3. Four Highlight KPI Cards
+      y += siteCardH + 7;
+      const kpiW = (contentW - 9) / 4; // 42.75 mm
+      const kpiH = 24;
+      const kpis = [
+        {
+          label: 'SYSTEM CAPACITY',
+          value: `${Number(x.kwp).toFixed(1)} kWp`,
+          sub: `${x.panels} solar panels`,
+          accent: [245, 158, 11],
+        },
+        {
+          label: 'ANNUAL ENERGY',
+          value: formatEnergy(x.annual),
+          sub: 'estimated output/yr',
+          accent: [37, 99, 235],
+        },
+        {
+          label: 'ANNUAL SAVINGS',
+          value: formatMoney(x.savings, true),
+          sub: 'projected bill offset',
+          accent: [21, 128, 61],
+        },
+        {
+          label: 'PAYBACK PERIOD',
+          value: `${Number(x.payback).toFixed(1)} yrs`,
+          sub: 'simple ROI',
+          accent: [16, 33, 63],
+        },
+      ];
+
+      kpis.forEach((kpi, idx) => {
+        const kx = margin + idx * (kpiW + 3);
+        doc.setFillColor(255, 255, 255);
+        doc.setDrawColor(226, 232, 240);
+        doc.roundedRect(kx, y, kpiW, kpiH, 2.5, 2.5, 'FD');
+
+        doc.setFillColor(...kpi.accent);
+        doc.rect(kx, y, kpiW, 1.8, 'F');
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7);
+        doc.setTextColor(100, 116, 139);
+        doc.text(kpi.label, kx + 3.5, y + 7);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12.5);
+        doc.setTextColor(16, 33, 63);
+        doc.text(sanitizePdfText(kpi.value), kx + 3.5, y + 14.5);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        doc.setTextColor(120, 135, 154);
+        doc.text(sanitizePdfText(kpi.sub), kx + 3.5, y + 20.5);
+      });
+
+      // 4. Technical & Financial Assessment Table
+      y += kpiH + 9;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(16, 33, 63);
+      doc.text('Technical & Financial Assessment', margin, y);
+      y += 4;
+
+      // Table Header
+      doc.setFillColor(16, 33, 63);
+      doc.rect(margin, y, contentW, 8, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(255, 255, 255);
+      doc.text('PARAMETER', margin + 4, y + 5.4);
+      doc.text('ASSESSMENT VALUE', margin + 102, y + 5.4);
+      doc.text('NOTES', margin + 144, y + 5.4);
+      y += 8;
+
+      const rows = [
+        ['Measured Roof Area', formatArea(x.roof, true), 'Polygon footprint'],
+        ['Usable Solar Area', formatArea(x.usable, true), '80% usable roof factor'],
+        ['System Capacity', `${Number(x.kwp).toFixed(1)} kWp`, '0.15 kWp/m2 density'],
+        ['Solar Panel Count', `${x.panels} modules`, 'Complete modules'],
+        ['Annual Energy Yield', formatEnergy(x.annual), '80% performance ratio'],
+        ['Annual Bill Savings', formatMoney(x.savings, true), 'Estimated yearly offset'],
+        ['Installation Cost', formatMoney(x.cost, true), 'Turnkey capex estimate'],
+        ['Simple Payback Period', `${Number(x.payback).toFixed(1)} years`, 'Capex / annual savings'],
+        ['Annual CO2 Avoided', `${(Number(x.co2) / 1000).toFixed(2)} tonnes/yr`, '0.82 kg CO2/kWh grid'],
+      ];
+
+      rows.forEach((row, idx) => {
+        const rowH = 7.2;
+        if (idx % 2 === 1) {
+          doc.setFillColor(248, 250, 252);
+          doc.rect(margin, y, contentW, rowH, 'F');
+        }
+        doc.setDrawColor(232, 237, 243);
+        doc.line(margin, y + rowH, margin + contentW, y + rowH);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.5);
+        doc.setTextColor(51, 65, 85);
+        doc.text(sanitizePdfText(row[0]), margin + 4, y + 5);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(16, 33, 63);
+        doc.text(sanitizePdfText(row[1]), margin + 102, y + 5);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(100, 116, 139);
+        doc.text(sanitizePdfText(row[2]), margin + 144, y + 5);
+        y += rowH;
+      });
+
+      // 5. Cumulative 5-Year Savings Bar Chart + Assumptions Panel
+      y += 8;
+      const chartBoxW = 86;
+      const assumpBoxW = contentW - chartBoxW - 6;
+      const lowerH = 52;
+
+      // Left: 5-Year Cumulative Savings Chart
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(226, 232, 240);
+      doc.roundedRect(margin, y, chartBoxW, lowerH, 3, 3, 'FD');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(16, 33, 63);
+      doc.text('5-Year Cumulative Savings Projection', margin + 4.5, y + 7);
+
+      const annualSavings = Number(x.savings || 0);
+      const maxVal = Math.max(annualSavings * 5, 1);
+      const chartBaseY = y + 42;
+      const maxBarH = 26;
+
+      for (let yr = 1; yr <= 5; yr++) {
+        const cum = annualSavings * yr;
+        const barH = Math.max(3, (cum / maxVal) * maxBarH);
+        const bx = margin + 7 + (yr - 1) * 15.2;
+        const by = chartBaseY - barH;
+
+        doc.setFillColor(245, 158, 11);
+        doc.roundedRect(bx, by, 10, barH, 1, 1, 'F');
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(6.5);
+        doc.setTextColor(16, 33, 63);
+        doc.text(`Y${yr}`, bx + 5, chartBaseY + 4.5, { align: 'center' });
+      }
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.2);
+      doc.setTextColor(100, 116, 139);
+      doc.text(
+        `5-Yr Total: ${sanitizePdfText(formatMoney(annualSavings * 5, true))}`,
+        margin + 4.5,
+        y + lowerH - 3
+      );
+
+      // Right: Data & Engineering Assumptions
+      const ax = margin + chartBoxW + 6;
+      doc.setFillColor(255, 247, 230);
+      doc.setDrawColor(243, 209, 139);
+      doc.roundedRect(ax, y, assumpBoxW, lowerH, 3, 3, 'FD');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(146, 64, 14);
+      doc.text('Data & Engineering Assumptions', ax + 4.5, y + 7);
+
+      const assumpLines = [
+        'Solar resource: ' + sanitizePdfText(x.solarStatus),
+        'Usable roof area: 80% | PV density: 0.15 kWp/m2',
+        'Performance ratio: 80% | Capex: Rs. 55,000/kWp',
+        'Grid CO2 factor: 0.82 kg CO2/kWh',
+        'Screening-level feasibility estimate; verify shading, structural load, and tilt with a qualified solar engineer.',
+      ];
+      let ay = y + 13;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.6);
+      doc.setTextColor(71, 85, 105);
+      assumpLines.forEach((line) => {
+        const wrapped = doc.splitTextToSize('• ' + line, assumpBoxW - 9);
+        doc.text(wrapped, ax + 4.5, ay);
+        ay += wrapped.length * 4 + 1;
+      });
+
+      // 6. Branded Footer
+      doc.setDrawColor(226, 232, 240);
+      doc.line(margin, 281, pageW - margin, 281);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(120, 135, 154);
+      doc.text('SolarVision  •  Geospatial Rooftop Solar Feasibility Platform', margin, 287);
+      doc.text('Page 1 of 1', pageW - margin, 287, { align: 'right' });
+
+      const safeName = sanitizePdfText(x.name).replace(/[^a-zA-Z0-9_-]+/g, '-');
+      doc.save(`SolarVision-Report-${safeName || 'Analysis'}.pdf`);
+    }
+
+    async function render() {
+      if (!requireAuth()) return;
+      try {
+        await syncUserProfile();
+        const data = await apiFetch('/api/projects');
+        savedProjects = data.projects || [];
+        if (!savedProjects.length) {
+          list.innerHTML =
+            '<div class="panel"><h3>No reports yet</h3>' +
+            '<p class="muted">Go to Analyze Rooftop, select a building or draw a rooftop, run the analysis, then click Save Project.</p>' +
+            '<a class="btn btn-primary" href="/pages/analyze.html">Analyze Rooftop</a></div>';
+          return;
+        }
+        list.innerHTML = savedProjects
+          .map((x, i) =>
+            `<div class="panel" style="margin-bottom:17px">` +
+            `<div class="page-title">` +
+            `<div><h2>${escapeHtml(x.location)}</h2>` +
+            `<p class="muted">${escapeHtml(x.name)} • ${new Date(x.createdAt).toLocaleString()}</p></div>` +
+            `<button class="btn btn-primary" onclick="downloadPDF(${i})">Download PDF</button>` +
+            `</div>` +
+            `<div class="report-metrics">` +
+            `<div>Roof<b>${formatArea(x.roof)}</b></div>` +
+            `<div>Usable<b>${formatArea(x.usable)}</b></div>` +
+            `<div>Capacity<b>${Number(x.kwp).toFixed(1)} kWp</b></div>` +
+            `<div>Panels<b>${x.panels}</b></div>` +
+            `<div>Annual Energy<b>${formatEnergy(x.annual)}</b></div>` +
+            `<div>Annual Savings<b>${formatMoney(x.savings)}</b></div>` +
+            `<div>Payback<b>${Number(x.payback).toFixed(1)} yrs</b></div>` +
+            `<div>CO₂ Avoided<b>${(Number(x.co2) / 1000).toFixed(1)} t/yr</b></div>` +
+            `</div>` +
+            `<p class="footer-note"><b>Data:</b> ${escapeHtml(x.solarStatus)} • <b>Status:</b> ${x.liveSolar ? 'Live solar resource' : 'Engineering fallback'}</p>` +
+            `</div>`
+          )
+          .join('');
+      } catch (e) {
+        list.innerHTML = `<div class="panel"><p class="muted">${escapeHtml(e.message)}</p></div>`;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

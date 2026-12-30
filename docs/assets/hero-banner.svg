@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="SolarVision Geospatial Solar Intelligence Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091326"/>
+      <stop offset="55%" stop-color="#10213f"/>
+      <stop offset="100%" stop-color="#172c52"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="scanBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.1" stroke-width="1"/>
+    </pattern>
+    <clipPath id="roofClip">
+      <polygon points="755,145 935,92 1085,155 1030,278 815,305 725,215"/>
+    </clipPath>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .title-font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif; }
+    .mono-font { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(6px); }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .card-float { animation: floatSlow 5s ease-in-out infinite; }
+    .chip-float { animation: floatAlt 4.2s ease-in-out infinite; }
+    .pulse { animation: pulseSoft 2.2s ease-in-out infinite; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="1200" height="380" rx="20" fill="url(#bgGrad)"/>
+  <rect width="1200" height="380" rx="20" fill="url(#gridPattern)"/>
+
+  <!-- Ambient Solar Glow -->
+  <circle cx="960" cy="180" r="240" fill="url(#sunGlow)">
+    <animate attributeName="r" values="220;255;220" dur="6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Left Content -->
+  <!-- Animated Sun Emblem -->
+  <g transform="translate(86, 86)">
+    <circle cx="0" cy="0" r="34" fill="none" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 5">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="22s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="10 6">
+      <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="14s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="14" fill="url(#amberGrad)" filter="url(#glow)"/>
+  </g>
+
+  <!-- Eyebrow Pill -->
+  <g transform="translate(136, 70)">
+    <rect width="276" height="28" rx="14" fill="#1e3154" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4" fill="#22c55e" class="pulse"/>
+    <text x="28" y="18.5" fill="#fbbf24" font-size="11" font-weight="700" letter-spacing="1.4" class="mono-font">GEOSPATIAL SOLAR INTELLIGENCE</text>
+  </g>
+
+  <!-- Brand Wordmark -->
+  <text x="64" y="176" font-size="64" font-weight="800" letter-spacing="-1.5" class="title-font">
+    <tspan fill="#ffffff">Solar</tspan><tspan fill="url(#amberGrad)">Vision</tspan>
+  </text>
+
+  <!-- Subtitle -->
+  <text x="66" y="216" fill="#cbd5e1" font-size="19" font-weight="400" class="title-font">
+    Discover your rooftop's solar potential with satellite footprints,
+  </text>
+  <text x="66" y="242" fill="#cbd5e1" font-size="19" font-weight="400" class="title-font">
+    NASA POWER irradiance, SQL persistence &amp; executive PDF reports.
+  </text>
+
+  <!-- Animated Feature Badges -->
+  <g transform="translate(66, 276)">
+    <rect width="142" height="36" rx="10" fill="#f59e0b"/>
+    <text x="71" y="22.5" text-anchor="middle" fill="#0b1528" font-size="13" font-weight="800" class="title-font">FastAPI + SQL</text>
+
+    <rect x="154" width="166" height="36" rx="10" fill="#172b4d" stroke="#334155" stroke-width="1"/>
+    <text x="237" y="22.5" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" class="title-font">OSM + NASA POWER</text>
+
+    <rect x="332" width="144" height="36" rx="10" fill="#172b4d" stroke="#334155" stroke-width="1"/>
+    <text x="404" y="22.5" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" class="title-font">Jason Assistant</text>
+  </g>
+
+  <!-- Right Side: Animated Rooftop Scanner Card -->
+  <g class="card-float">
+    <rect x="660" y="44" width="484" height="292" rx="20" fill="#0d1b34" fill-opacity="0.92" stroke="#2d446e" stroke-width="1.5"/>
+
+    <!-- Top Card Bar -->
+    <circle cx="684" cy="68" r="5" fill="#ef4444"/>
+    <circle cx="702" cy="68" r="5" fill="#f59e0b"/>
+    <circle cx="720" cy="68" r="5" fill="#22c55e"/>
+    <text x="742" y="72" fill="#94a3b8" font-size="11" class="mono-font">SAT-VIEW // 18.6486° N, 73.7647° E</text>
+
+    <!-- Live Chip -->
+    <rect x="1032" y="56" width="94" height="24" rx="12" fill="#052e16" stroke="#22c55e" stroke-opacity="0.5"/>
+    <circle cx="1046" cy="68" r="3.5" fill="#22c55e" class="pulse"/>
+    <text x="1056" y="72" fill="#86efac" font-size="10.5" font-weight="700" class="mono-font">LIVE SCAN</text>
+
+    <!-- Rooftop Polygon -->
+    <polygon points="755,145 935,92 1085,155 1030,278 815,305 725,215" fill="#334155" stroke="#f59e0b" stroke-width="2.5"/>
+
+    <!-- Solar Panel Grid inside Rooftop -->
+    <g clip-path="url(#roofClip)">
+      <g transform="rotate(-10 905 198)" opacity="0.92">
+        <rect x="805" y="135" width="44" height="26" rx="3" fill="url(#panelGrad)" stroke="#93c5fd" stroke-width="1"/>
+        <rect x="855" y="135" width="44" height="26" rx="3" fill="url(#panelGrad)" stroke="#93c5fd" stroke-width="1"/>
+        <rect x="905" y="135" width="44" height="26" rx="3" fill="url(#panelGrad)" stroke="#93c5fd" stroke-width="1"/>
+        <rect x="955" y="135" width="44" height="26" rx="3" fill="url(#panelGrad)" stroke="#93c5fd" stroke-width="1"/>
+
+        <rect x="805" y="168" width="44" height="26" rx="3" fill="url(#panelGrad)" stroke="#93c5fd" stroke-width="1"/>
+        <rect x="855" y="168" width="44" height="26" rx="3" fill="url(#panelGrad)" stroke="#93c5fd" stroke-width="1"/>
+        <rect x="905" y="168" width="44" height="26" rx="3" fill="url(#panelGrad)" stroke="#93c5fd" stroke-width="1"/>
+        <rect x="955" y="168" width="44" height="26" rx="3" fill="url(#panelGrad)" stroke="#93c5fd" stroke-width="1"/>
+
+        <rect x="805" y="201" width="44" height="26" rx="3" fill="url(#panelGrad)" stroke="#93c5fd" stroke-width="1"/>
+        <rect x="855" y="201" width="44" height="26" rx="3" fill="url(#panelGrad)" stroke="#93c5fd" stroke-width="1"/>
+        <rect x="905" y="201" width="44" height="26" rx="3" fill="url(#panelGrad)" stroke="#93c5fd" stroke-width="1"/>
+        <rect x="955" y="201" width="44" height="26" rx="3" fill="url(#panelGrad)" stroke="#93c5fd" stroke-width="1"/>
+      </g>
+
+      <!-- Sweeping Laser Scan Line -->
+      <rect x="700" y="90" width="420" height="28" fill="url(#scanBeam)">
+        <animateTransform attributeName="transform" type="translate" values="0 0; 0 205; 0 0" dur="3.6s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Corner Vertex Dots -->
+    <circle cx="755" cy="145" r="4.5" fill="#fbbf24"/>
+    <circle cx="935" cy="92" r="4.5" fill="#fbbf24"/>
+    <circle cx="1085" cy="155" r="4.5" fill="#fbbf24"/>
+    <circle cx="1030" cy="278" r="4.5" fill="#fbbf24"/>
+    <circle cx="815" cy="305" r="4.5" fill="#fbbf24"/>
+    <circle cx="725" cy="215" r="4.5" fill="#fbbf24"/>
+  </g>
+
+  <!-- Floating Telemetry Chip 1 -->
+  <g class="chip-float" transform="translate(626, 236)">
+    <rect width="154" height="62" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="14" y="23" fill="#64748b" font-size="10.5" font-weight="700" class="mono-font">SYSTEM CAPACITY</text>
+    <text x="14" y="47" fill="#10213f" font-size="20" font-weight="800" class="title-font">7.2 kWp <tspan fill="#f59e0b" font-size="13">13 panels</tspan></text>
+  </g>
+
+  <!-- Floating Telemetry Chip 2 -->
+  <g class="chip-float" transform="translate(1002, 248)">
+    <rect width="158" height="62" rx="12" fill="#10213f" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="14" y="23" fill="#94a3b8" font-size="10.5" font-weight="700" class="mono-font">SIMPLE PAYBACK</text>
+    <text x="14" y="47" fill="#fbbf24" font-size="20" font-weight="800" class="title-font">4.6 yrs <tspan fill="#86efac" font-size="12">ROI</tspan></text>
+  </g>
+</svg>

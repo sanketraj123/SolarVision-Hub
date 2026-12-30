@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 290" width="1100" height="290" role="img" aria-label="SolarVision Architecture Pipeline">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1528"/>
+      <stop offset="100%" stop-color="#132648"/>
+    </linearGradient>
+    <filter id="dotGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .t { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+
+  <rect width="1100" height="290" rx="18" fill="url(#archBg)"/>
+  <text x="36" y="38" fill="#fbbf24" font-size="11.5" font-weight="800" letter-spacing="1.6" class="m">SYSTEM DESIGN &amp; LIVE DATA PIPELINE</text>
+
+  <!-- Connector Paths -->
+  <path id="p1" d="M 262 152 L 328 152" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+  <path id="p2" d="M 558 152 L 624 152" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+  <path id="p3" d="M 854 152 L 908 152" stroke="#22c55e" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+
+  <!-- Animated Data Pulses -->
+  <circle r="4.5" fill="#38bdf8" filter="url(#dotGlow)">
+    <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion>
+  </circle>
+  <circle r="4.5" fill="#fbbf24" filter="url(#dotGlow)">
+    <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion>
+  </circle>
+  <circle r="4.5" fill="#4ade80" filter="url(#dotGlow)">
+    <animateMotion dur="1.8s" begin="0.8s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion>
+  </circle>
+
+  <!-- Node 1: Frontend -->
+  <g transform="translate(36, 72)">
+    <rect width="226" height="164" rx="14" fill="#172b4d" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
+    <rect width="226" height="4" rx="2" fill="#38bdf8"/>
+    <text x="18" y="34" fill="#38bdf8" font-size="11" font-weight="700" class="m">01 // FRONTEND</text>
+    <text x="18" y="60" fill="#ffffff" font-size="18" font-weight="800" class="t">Browser Client</text>
+    <text x="18" y="88" fill="#cbd5e1" font-size="12.5" class="t">• Leaflet + Satellite Map</text>
+    <text x="18" y="109" fill="#cbd5e1" font-size="12.5" class="t">• Polygon Roof Measurement</text>
+    <text x="18" y="130" fill="#cbd5e1" font-size="12.5" class="t">• Executive jsPDF Reports</text>
+    <text x="18" y="150" fill="#94a3b8" font-size="11" class="m">HTML • CSS • Vanilla JS</text>
+  </g>
+
+  <!-- Node 2: FastAPI -->
+  <g transform="translate(328, 72)">
+    <rect width="230" height="164" rx="14" fill="#172b4d" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect width="230" height="4" rx="2" fill="#f59e0b"/>
+    <text x="18" y="34" fill="#fbbf24" font-size="11" font-weight="700" class="m">02 // BACKEND API</text>
+    <text x="18" y="60" fill="#ffffff" font-size="18" font-weight="800" class="t">FastAPI Core</text>
+    <text x="18" y="88" fill="#cbd5e1" font-size="12.5" class="t">• PBKDF2 Auth &amp; Lockout</text>
+    <text x="18" y="109" fill="#cbd5e1" font-size="12.5" class="t">• Solar Feasibility Engine</text>
+    <text x="18" y="130" fill="#cbd5e1" font-size="12.5" class="t">• Jason Context Assistant</text>
+    <text x="18" y="150" fill="#94a3b8" font-size="11" class="m">Python • Pydantic • HTTPX</text>
+  </g>
+
+  <!-- Node 3: SQL DB -->
+  <g transform="translate(624, 72)">
+    <rect width="230" height="164" rx="14" fill="#172b4d" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect width="230" height="4" rx="2" fill="#a78bfa"/>
+    <text x="18" y="34" fill="#c4b5fd" font-size="11" font-weight="700" class="m">03 // SQL DATABASE</text>
+    <text x="18" y="60" fill="#ffffff" font-size="18" font-weight="800" class="t">Relational Store</text>
+    <text x="18" y="88" fill="#cbd5e1" font-size="12.5" class="t">• users &amp; unit prefs</text>
+    <text x="18" y="109" fill="#cbd5e1" font-size="12.5" class="t">• sessions (Bearer TTL)</text>
+    <text x="18" y="130" fill="#cbd5e1" font-size="12.5" class="t">• projects &amp; KPI totals</text>
+    <text x="18" y="150" fill="#94a3b8" font-size="11" class="m">SQLite Local • Postgres Vercel</text>
+  </g>
+
+  <!-- Node 4: Geospatial & Cloud -->
+  <g transform="translate(908, 72)">
+    <rect width="156" height="164" rx="14" fill="#172b4d" stroke="#22c55e" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect width="156" height="4" rx="2" fill="#22c55e"/>
+    <text x="16" y="34" fill="#86efac" font-size="11" font-weight="700" class="m">04 // SERVICES</text>
+    <text x="16" y="60" fill="#ffffff" font-size="17" font-weight="800" class="t">Live Feeds</text>
+    <text x="16" y="88" fill="#cbd5e1" font-size="12.5" class="t">• Nominatim</text>
+    <text x="16" y="109" fill="#cbd5e1" font-size="12.5" class="t">• Overpass API</text>
+    <text x="16" y="130" fill="#cbd5e1" font-size="12.5" class="t">• NASA POWER</text>
+    <text x="16" y="150" fill="#94a3b8" font-size="11" class="m">Esri • Vercel</text>
+  </g>
+</svg>

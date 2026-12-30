@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Profile • SolarVision</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="appnav">
+    <a class="brand" href="/pages/dashboard.html">Solar<span>Vision</span></a>
+    <nav class="appnavlinks">
+      <a href="/pages/dashboard.html">Dashboard</a>
+      <a href="/pages/analyze.html">Analyze Rooftop</a>
+      <a href="/pages/projects.html">Projects</a>
+      <a href="/pages/reports.html">Reports</a>
+      <a class="active" href="/pages/profile.html">Profile</a>
+    </nav>
+    <button class="btn btn-light" onclick="logout()">Logout</button>
+  </header>
+
+  <main class="main">
+    <div class="page-title">
+      <div>
+        <h1>Profile</h1>
+        <p class="muted">Account and analysis preferences.</p>
+      </div>
+    </div>
+
+    <div class="panel" style="max-width:720px">
+      <h2>Account</h2>
+      <label class="label" for="em">Email</label>
+      <input class="input" id="em" readonly>
+      <label class="label" for="nm">Display Name</label>
+      <input class="input" id="nm" value="SolarVision User">
+
+      <h2>Units</h2>
+      <label class="label" for="currencyUnit">Currency</label>
+      <select class="input" id="currencyUnit">
+        <option value="INR (₹)">INR (₹) — Indian Rupee</option>
+        <option value="USD ($)">USD ($) — US Dollar</option>
+        <option value="EUR (€)">EUR (€) — Euro</option>
+        <option value="GBP (£)">GBP (£) — British Pound</option>
+      </select>
+
+      <label class="label" for="areaUnit">Rooftop Area Unit</label>
+      <select class="input" id="areaUnit">
+        <option value="Square metres (m²)">Square metres (m²)</option>
+        <option value="Square feet (ft²)">Square feet (ft²)</option>
+      </select>
+
+      <label class="label" for="energyUnit">Energy Output Unit</label>
+      <select class="input" id="energyUnit">
+        <option value="kWh">kWh (Kilowatt-hour)</option>
+        <option value="MWh">MWh (Megawatt-hour)</option>
+      </select>
+
+      <button class="btn btn-dark" id="saveBtn" onclick="save()">Save Changes</button>
+      <div id="profileMsg" class="success" style="margin-top:12px"></div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script>
+    async function loadProfile() {
+      if (!requireAuth()) return;
+      try {
+        const user = await apiFetch('/api/profile');
+        em.value = user.email || '';
+        nm.value = user.name || 'SolarVision User';
+        if (user.currency_unit) currencyUnit.value = user.currency_unit;
+        if (user.area_unit) areaUnit.value = user.area_unit;
+        if (user.energy_unit) energyUnit.value = user.energy_unit;
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function save() {
+      saveBtn.disabled = true;
+      try {
+        const updated = await apiFetch('/api/profile', {
+          method: 'PUT',
+          body: JSON.stringify({
+            name: nm.value.trim(),
+            currency_unit: currencyUnit.value,
+            area_unit: areaUnit.value,
+            energy_unit: energyUnit.value,
+          }),
+        });
+        localStorage.setItem('solarUserProfile', JSON.stringify(updated));
+        profileMsg.textContent = 'Profile and unit preferences saved.';
+        profileMsg.style.display = 'block';
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    }
+
+    loadProfile();
+  </script>
+</body>
+</html>

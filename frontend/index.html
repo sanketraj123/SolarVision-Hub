@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SolarVision</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/">Solar<span>Vision</span></a>
+    <nav class="navlinks">
+      <a href="#product">Product</a>
+      <a href="#how">How It Works</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="actions">
+      <a class="btn btn-light" href="/pages/login.html">Login</a>
+      <a class="btn btn-primary" href="/pages/login.html">Get Started</a>
+    </div>
+  </header>
+
+  <section class="hero" id="product">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">GEOSPATIAL SOLAR INTELLIGENCE</div>
+        <h1>Discover your rooftop's solar potential.</h1>
+        <p>Search a real location, inspect real building footprints and calculate a transparent rooftop solar feasibility assessment.</p>
+        <div class="searchbox">
+          <input id="heroLocation" list="heroLocationPresets" placeholder="Search location e.g. Akurdi, Pune">
+          <datalist id="heroLocationPresets">
+            <option value="Akurdi, Pune, Maharashtra">
+            <option value="Pune, Maharashtra">
+            <option value="Mumbai, Maharashtra">
+            <option value="Bengaluru, Karnataka">
+            <option value="New Delhi, India">
+            <option value="Hyderabad, Telangana">
+            <option value="Chennai, Tamil Nadu">
+            <option value="Ahmedabad, Gujarat">
+          </datalist>
+          <button class="btn btn-primary" onclick="start()">Analyze Rooftop</button>
+        </div>
+        <div class="hero-chips">
+          <span class="chip-label">Popular:</span>
+          <button type="button" class="chip" onclick="quickStart('Akurdi, Pune')">Akurdi, Pune</button>
+          <button type="button" class="chip" onclick="quickStart('Mumbai, Maharashtra')">Mumbai</button>
+          <button type="button" class="chip" onclick="quickStart('Bengaluru, Karnataka')">Bengaluru</button>
+          <button type="button" class="chip" onclick="quickStart('New Delhi, India')">New Delhi</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="house"></div>
+        <div class="tag">SATELLITE + GEOSPATIAL ANALYSIS</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <h2>How It Works</h2>
+      <p class="sub">Search → Select → Analyze → Report.</p>
+      <div class="grid4">
+        <div class="card">
+          <div class="step">01</div>
+          <h3>Search Location</h3>
+          <p>Find a real place using OpenStreetMap geocoding.</p>
+        </div>
+        <div class="card">
+          <div class="step">02</div>
+          <h3>Select Rooftop</h3>
+          <p>Click a real building footprint or draw a rooftop boundary.</p>
+        </div>
+        <div class="card">
+          <div class="step">03</div>
+          <h3>AI Analysis</h3>
+          <p>Use measured roof area and solar resource to calculate potential.</p>
+        </div>
+        <div class="card">
+          <div class="step">04</div>
+          <h3>Solar Report</h3>
+          <p>Save the assessment and review technical and financial outputs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <h2>Features</h2>
+      <p class="sub">A working browser prototype rather than a screenshot-only mockup.</p>
+      <div class="grid3">
+        <div class="card"><h3>Satellite Map</h3><p>Esri World Imagery with OpenStreetMap overlay.</p></div>
+        <div class="card"><h3>Building Footprints</h3><p>Real OpenStreetMap/Overpass building geometry.</p></div>
+        <div class="card"><h3>Measured Roof Area</h3><p>Area calculated from selected geographic polygon coordinates.</p></div>
+        <div class="card"><h3>Solar Resource</h3><p>NASA POWER climatology when the service responds.</p></div>
+        <div class="card"><h3>Financial Model</h3><p>Visible tariff and capex assumptions.</p></div>
+        <div class="card"><h3>Project History</h3><p>Saved analyses persist in the SQL database.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="about">
+    <div class="container">
+      <h2>Honest solar estimates, never fake data.</h2>
+      <p class="sub">Live geospatial inputs are separated from engineering assumptions. If a public service is unavailable, the app says so and provides a manual workflow.</p>
+    </div>
+  </section>
+
+  <footer class="footer">SolarVision</footer>
+
+  <script src="/js/api.js"></script>
+  <script>
+    function quickStart(city) {
+      document.getElementById('heroLocation').value = city;
+      start();
+    }
+
+    function start() {
+      const value = document.getElementById('heroLocation').value.trim() || 'Pune, Maharashtra';
+      localStorage.setItem('solarLocation', value);
+      if (getToken()) {
+        window.location.href = '/pages/analyze.html';
+      } else {
+        window.location.href = '/pages/login.html?next=analyze';
+      }
+    }
+  </script>
+</body>
+</html>

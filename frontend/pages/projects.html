@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projects • SolarVision</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="appnav">
+    <a class="brand" href="/pages/dashboard.html">Solar<span>Vision</span></a>
+    <nav class="appnavlinks">
+      <a href="/pages/dashboard.html">Dashboard</a>
+      <a href="/pages/analyze.html">Analyze Rooftop</a>
+      <a class="active" href="/pages/projects.html">Projects</a>
+      <a href="/pages/reports.html">Reports</a>
+      <a href="/pages/profile.html">Profile</a>
+    </nav>
+    <button class="btn btn-light" onclick="logout()">Logout</button>
+  </header>
+
+  <main class="main">
+    <div class="page-title">
+      <div>
+        <h1>Projects</h1>
+        <p class="muted">Saved rooftop analyses.</p>
+      </div>
+      <a class="btn btn-primary" href="/pages/analyze.html">+ New Project</a>
+    </div>
+    <div id="list" class="project-grid"></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script>
+    async function loadProjects() {
+      if (!requireAuth()) return;
+      try {
+        await syncUserProfile();
+        const data = await apiFetch('/api/projects');
+        const projects = data.projects || [];
+        list.innerHTML = projects.length
+          ? projects.map((x) =>
+              `<div class="project">` +
+              `<span class="status">Analyzed</span>` +
+              `<h3>${escapeHtml(x.name)}</h3>` +
+              `<p class="muted">${escapeHtml(x.location)}</p>` +
+              `<div class="kv">` +
+              `<div>Roof<b>${formatArea(x.roof)}</b></div>` +
+              `<div>Usable<b>${formatArea(x.usable)}</b></div>` +
+              `<div>Capacity<b>${Number(x.kwp).toFixed(1)} kWp</b></div>` +
+              `<div>Payback<b>${Number(x.payback).toFixed(1)} yrs</b></div>` +
+              `</div></div>`
+            ).join('')
+          : '<p class="muted">No projects saved yet.</p>';
+      } catch (e) {
+        list.innerHTML = `<p class="muted">${escapeHtml(e.message)}</p>`;
+      }
+    }
+    loadProjects();
+  </script>
+</body>
+</html>

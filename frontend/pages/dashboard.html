@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard • SolarVision</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="appnav">
+    <a class="brand" href="/pages/dashboard.html">Solar<span>Vision</span></a>
+    <nav class="appnavlinks">
+      <a class="active" href="/pages/dashboard.html">Dashboard</a>
+      <a href="/pages/analyze.html">Analyze Rooftop</a>
+      <a href="/pages/projects.html">Projects</a>
+      <a href="/pages/reports.html">Reports</a>
+      <a href="/pages/profile.html">Profile</a>
+    </nav>
+    <button class="btn btn-light" onclick="logout()">Logout</button>
+  </header>
+
+  <main class="main">
+    <div class="page-title">
+      <div>
+        <h1>Dashboard</h1>
+        <p class="muted">Your rooftop solar analysis workspace.</p>
+      </div>
+      <a class="btn btn-primary" href="/pages/analyze.html">+ Analyze Rooftop</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><small>Total Projects</small><strong id="n">0</strong></div>
+      <div class="metric"><small>Analyzed Rooftops</small><strong id="r">0</strong></div>
+      <div class="metric"><small>Estimated Capacity</small><strong id="k">0.0 kWp</strong></div>
+      <div class="metric"><small>Annual Savings</small><strong id="s">₹0</strong></div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <h2>Recent Projects</h2>
+      <div id="recent" class="project-grid"></div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script>
+    async function loadDashboard() {
+      if (!requireAuth()) return;
+      try {
+        await syncUserProfile();
+        const data = await apiFetch('/api/projects');
+        const summary = data.summary || {};
+        const projects = data.projects || [];
+
+        n.textContent = summary.totalProjects ?? projects.length;
+        r.textContent = summary.analyzedRooftops ?? projects.length;
+        k.textContent = Number(summary.totalCapacityKwp || 0).toFixed(1) + ' kWp';
+        s.textContent = formatMoney(summary.totalAnnualSavingsInr || 0);
+
+        recent.innerHTML = projects.length
+          ? projects.slice(0, 3).map((x) =>
+              `<div class="project">` +
+              `<span class="status">Analyzed</span>` +
+              `<h3>${escapeHtml(x.name)}</h3>` +
+              `<p class="muted">${escapeHtml(x.location)}</p>` +
+              `<div class="kv">` +
+              `<div>Usable<b>${formatArea(x.usable)}</b></div>` +
+              `<div>Capacity<b>${Number(x.kwp).toFixed(1)} kWp</b></div>` +
+              `</div></div>`
+            ).join('')
+          : '<p class="muted">No saved projects yet. Start an analysis.</p>';
+      } catch (e) {
+        recent.innerHTML = `<p class="muted">${escapeHtml(e.message)}</p>`;
+      }
+    }
+    loadDashboard();
+  </script>
+</body>
+</html>

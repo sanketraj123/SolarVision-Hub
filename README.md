@@ -4,7 +4,7 @@
 
 <br/><br/>
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_SolarVision-f59e0b?style=for-the-badge&logo=vercel&logoColor=10213f)](https://solarvision-hub.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-f59e0b?style=for-the-badge&logo=vercel&logoColor=10213f)](https://solarvision-hub.vercel.app/)
 ![Python](https://img.shields.io/badge/Python-3.11+-10213f?style=for-the-badge&logo=python&logoColor=fbbf24)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Local_SQL-0f172a?style=for-the-badge&logo=sqlite&logoColor=38bdf8)
@@ -185,7 +185,6 @@ SolarVision-Hub/
 
 | Service | Live URL |
 |---|---|
-| **SolarVision Web App** | **[https://solarvision-hub.vercel.app/](https://solarvision-hub.vercel.app/)** |
 | **API Health Check** | **[https://solarvision-hub.vercel.app/health](https://solarvision-hub.vercel.app/health)** |
 
 </div>
